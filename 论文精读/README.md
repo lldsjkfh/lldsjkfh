@@ -23,3 +23,4 @@
 | 04 | Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift | 训练技巧 / 优化动力学 | ICML 2015 | [笔记](./BatchNorm-ICML2015/README.md) |
 | 05 | clDice: A Novel Topology-Preserving Loss Function for Tubular Structure Segmentation | 医学图像分割 / 拓扑损失 | CVPR 2021 | [精读 + DRIVE 复现](./clDice-CVPR2021/README.md) |
 | 06 | Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling | 序列建模 / 门控单元 | NIPS 2014 Workshop | [精读 + 音乐任务复现](./RNN-LSTM-GRU-Chung2014/README.md) |
+| 07 | Attention Is All You Need | 序列建模 / 注意力架构 | NIPS 2017 | [精读笔记](./Transformer-Attention-2017/note.md) |
