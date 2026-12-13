@@ -14,6 +14,7 @@
   - [BatchNorm（ICML 2015）](./论文精读/BatchNorm-ICML2015/README.md) — 三行公式钉住每层输入的均值与尺度；2.3× 是干净的、14.8× 是打包的，「消除 ICS」的解释已被 Santurkar 2018 推翻
   - [clDice（CVPR 2021）](./论文精读/clDice-CVPR2021/README.md) — 拓扑保持的分割损失：可微软骨架 + 中心线 Dice，零可学参数可反传；含 DRIVE 数据集完整复现（clDice +2.36 pp，Dice 不变）
   - [Chung 2014（NIPS Workshop）](./论文精读/RNN-LSTM-GRU-Chung2014/README.md) — GRU/LSTM 到底比 tanh-RNN 强在哪：参数量拉平后比较三种单元，**含 JSB/Nottingham 方法级复现**（JSB 8.5594 vs 原文 8.54），并核对出原仓库与论文表 1 的四处不一致
+  - [Attention Is All You Need（NIPS 2017）](./论文精读/Transformer-Attention-2017/note.md) — 抛弃循环与卷积、只靠注意力：缩放点积防 softmax 饱和、多头与位置编码的取舍盘点；WMT14 英德 28.4 / 英法 41.8 BLEU，O(n²) 是作者自认的硬伤
 - [Linux](./Linux/) — 系统编程笔记（IPC、线程、进程控制）
   - [IPC 与线程](./Linux/IPC与线程.md) — 共享内存四步（shm_open → ftruncate → mmap → munmap）、消息队列的边界与优先级、pthread 的创建与三种终止方式
   - [线程同步与线程池](./Linux/线程同步与线程池.md) — 信号量 vs 条件变量、有名/无名信号量的区别、线程池的四件套与关闭策略（immediate / wait 四种组合）
@@ -29,8 +30,11 @@
   - [可微欧拉算子与 MoNuSeg](./深度学习/可微欧拉算子与MoNuSeg.md) — 零参数可微欧拉算子：局部「顶点−边+面」公式、min/product 两种软扩展、180 张二值图 ρ=1 门禁；两个反例（软输入 ρ 掉到 0.89、碎片+孔洞使全局梯度为 0）与 MoNuSeg 上 χ MAE −24.54%
   - [RNN / LSTM / GRU 序列建模](./深度学习/RNN_LSTM_GRU_序列建模.md) — 三单元方程与同参数量协议；Adding（T=50/200/600，5 种子）门控 5/5 达标而 tanh-RNN 全停在常数基线，PTB 困惑度 GRU 111.5 < LSTM 115.2 < RNN 127.4
   - [RNN / LSTM / GRU 复现（原始报告）](./深度学习/RNN-LSTM-GRU复现/实验报告.md) — Adding（T=50/200/600，5 种子）与 PTB 下一词预测的完整报告：**45 次正式训练 + 3 次遗忘门消融**，含参数匹配表、选参协议、梯度诊断与 66 个检查点的 CPU 复核记录
+  - [Transformer 机制探针实验（2026 W50）](./深度学习/Transformer机制探针实验_2026W50/README.md) — 倒序受控探针：Seq2Seq / +Attn / TF 整句匹配 0.43 / 0.98 / 0.63 / 0.47（L≥13 固定向量归零）；无训练因果 Mask 探针：未来 K/V 扰动下前缀输出变化 18.0066 → 0.0000
+  - [尚硅谷 NLP 聚焦笔记：Seq2Seq 到 Transformer（2026 W50）](./深度学习/尚硅谷NLP_Seq2Seq到Transformer_2026W50聚焦笔记.md) — 上下文向量瓶颈、Attention 四步机制与三种评分函数、缩放点积为什么除 √dk、训练并行与因果 Mask 的关系
 - [可微算子](./可微算子/) — 拓扑算子的原始实验报告与图表（结论摘要见上方「可微欧拉算子与 MoNuSeg」）
   - [局部欧拉数基础实验](./可微算子/局部欧拉数/基础实验报告_挑战C_局部欧拉数.md) — χ = β₀ − β₁ 的两种软扩展（product / min）、180 张二值图验收、软输入 ρ 掉到 0.89 的失败与校准修复、全局欧拉数错误抵消的反例
   - [MoNuSeg 语义分割实验](./可微算子/MoNuSeg/MoNuSeg实验报告.md) — 四分支在真实细胞核数据上的对照：Dice 0.7982 保持，min 分支 χ MAE 相对下降 24.54%，含 14 张测试图统计与定性样例
+  - [三维线粒体基线周报（2026-12-11）](./可微算子/三维线粒体_周报_2026-12-11.md) — 新课题阶段一：Stem 数据 SHA256 放行、Mossy 全归档 MD5 校验完成、各向异性 3D 基线（AnisoUNet，冒烟级 Dice 0.7675 / F1 0.50@0.7）与集群阻塞记录
 
 > 提示：`.html` 文件在 GitHub 上不会直接渲染，可下载后用浏览器打开，或开启 GitHub Pages 在线访问。
